@@ -1,7 +1,7 @@
 Summary:	Perl script to rename multiple files
 Name:		prename
 Version:	1.9
-Release:	1
+Release:	2
 License:	GPL+ or Artistic
 Group:		Applications/System
 URL:		https://metacpan.org/release/rename

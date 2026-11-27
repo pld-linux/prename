@@ -1,14 +1,14 @@
 Summary:	Perl script to rename multiple files
 Name:		prename
-Version:	1.9
-Release:	2
+Version:	1.15
+Release:	1
 License:	GPL+ or Artistic
 Group:		Applications/System
 URL:		https://metacpan.org/release/rename
 Source0:	https://cpan.metacpan.org/authors/id/P/PE/PEDERST/rename-%{version}.tar.gz
-# Source0-md5:	16df2adde955a6867701564e3d7c6a52
+# Source0-md5:	f8e8383eb75364fd25c149e48e497019
 # This patch renames the executable from rename to prename
-Patch0:		%{name}-1.9-namechange.patch
+Patch0:		%{name}-namechange.patch
 BuildRequires:	perl-devel
 BuildArch:	noarch
 
@@ -20,6 +20,7 @@ file names specified.
 
 %prep
 %setup -q -n rename-%{version}
+mv bin/rename.PL bin/prename.PL
 %patch -P0 -p1
 
 %build

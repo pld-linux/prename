@@ -1,0 +1,118 @@
+# install the script as prename, rename(1) from util-linux owns the name
+diff -ru a/bin/prename.PL b/bin/prename.PL
+--- a/bin/prename.PL
++++ b/bin/prename.PL
+@@ -1,7 +1,7 @@
+ use Config;
+ use File::Basename qw(basename dirname);
+ 
+-($VERSION)=' $Id: rename.PL,v 1.15 Exp $ '=~/v\s*(\d+(?:\.\d+)+)/;
++($VERSION)=' $Id: prename.PL,v 1.15 Exp $ '=~/v\s*(\d+(?:\.\d+)+)/;
+ 
+ chdir(dirname($0));
+ ($file = basename($0)) =~ s/\.PL$//;
+@@ -374,11 +374,11 @@
+ 
+ =head1 NAME
+ 
+-rename - renames multiple files using perl expressions
++prename - renames multiple files using perl expressions
+ 
+ =head1 SYNOPSIS
+ 
+-B<rename>
++B<prename>
+ [B<-bcfilnv>]
+ [B<-B> I<prefix>]
+ [B<-S> I<suffix>]
+@@ -405,7 +405,7 @@
+ 
+ =head1 DESCRIPTION
+ 
+-I<rename> renames the filenames supplied according to the rule specified as
++I<prename> renames the filenames supplied according to the rule specified as
+ the first argument.  The argument is a Perl expression which is expected to
+ modify the $_ string for at least some of the filenames specified.  If a
+ given filename is not modified by the expression, it will not be renamed.
+@@ -413,7 +413,7 @@
+ standard input (unless B<--no-stdin> is supplied on the command line).
+ 
+ If a destination file is unwritable, the standard input is a tty, and the
+-B<-f> or B<--force> option is not given, rename prompts the user for whether
++B<-f> or B<--force> option is not given, prename prompts the user for whether
+ to overwrite the file.  If the response does not begin with `y' or `Y', the
+ file is skipped.
+ 
+@@ -481,7 +481,7 @@
+ affects only the name of any backup files that are made.
+ 
+ The value of I<method> is like the GNU Emacs `version-control' variable;
+-B<rename> also recognize synonyms that are more descriptive.  The valid
++B<prename> also recognize synonyms that are more descriptive.  The valid
+ values are (unique abbreviations are accepted):
+ 
+ =over
+@@ -536,22 +536,22 @@
+ To rename all files matching *.bak to strip the extension, you might
+ say
+ 
+-    rename 's/\e.bak$//' *.bak
++    prename 's/\e.bak$//' *.bak
+ 
+ To translate uppercase names to lower, you'd use
+ 
+-    rename 'y/A-Z/a-z/' *
++    prename 'y/A-Z/a-z/' *
+ 
+ More examples:
+ 
+-    rename 's/\.flip$/.flop/' *     # rename *.flip to *.flop
+-    rename s/flip/flop/ *           # rename *flip* to *flop*
+-    rename 's/^s\.(.*)/$1.X/' *     # switch sccs filenames around
+-    rename 's/$/.orig/' */*.[ch]    # add .orig to source files in */
+-    rename 'y/A-Z/a-z/' *           # lowercase all filenames in .
+-    rename 'y/A-Z/a-z/ if -B' *     # same, but just binaries!
++    prename 's/\.flip$/.flop/' *     # rename *.flip to *.flop
++    prename s/flip/flop/ *           # rename *flip* to *flop*
++    prename 's/^s\.(.*)/$1.X/' *     # switch sccs filenames around
++    prename 's/$/.orig/' */*.[ch]    # add .orig to source files in */
++    prename 'y/A-Z/a-z/' *           # lowercase all filenames in .
++    prename 'y/A-Z/a-z/ if -B' *     # same, but just binaries!
+ or even
+-    rename chop *~                  # restore all ~ backup files
++    prename chop *~                  # restore all ~ backup files
+ 
+ =head1 ENVIRONMENT
+ 
+diff -ru a/Makefile.PL b/Makefile.PL
+--- a/Makefile.PL
++++ b/Makefile.PL
+@@ -1,12 +1,12 @@
+ use ExtUtils::MakeMaker;
+ 
+ WriteMakefile(
+-	      NAME => 'rename',
++	      NAME => 'prename',
+ 	      LICENSE => 'Perl_5',
+-	      ABSTRACT_FROM => 'bin/rename.PL',
++	      ABSTRACT_FROM => 'bin/prename.PL',
+ 	      AUTHOR => 'Peder Stray <peder.stray@gmail.com>',
+-	      VERSION_FROM => 'bin/rename.PL',
+-	      PL_FILES => { 'bin/rename.PL' => 'bin/rename' },
+-	      EXE_FILES => [ 'bin/rename' ],
++	      VERSION_FROM => 'bin/prename.PL',
++	      PL_FILES => { 'bin/prename.PL' => 'bin/prename' },
++	      EXE_FILES => [ 'bin/prename' ],
+ 	      dist => { COMPRESS => 'gzip -9f', SUFFIX => 'gz', },
+ );
+diff -ru a/MANIFEST b/MANIFEST
+--- a/MANIFEST
++++ b/MANIFEST
+@@ -2,6 +2,6 @@
+ MANIFEST
+ README.md
+ Makefile.PL
+-bin/rename.PL
++bin/prename.PL
+ META.yml                                 Module YAML meta-data (added by MakeMaker)
+ META.json                                Module JSON meta-data (added by MakeMaker)
